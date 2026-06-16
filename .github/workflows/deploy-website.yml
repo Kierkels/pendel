@@ -1,0 +1,45 @@
+# Publishes the static marketing site (website/) to Cloudflare Pages on every
+# push to main that touches the site. Can also be run manually.
+#
+# One-time setup (see README / chat checklist):
+#   1. Cloudflare → create an API token with "Account · Cloudflare Pages · Edit".
+#   2. Add two GitHub repo secrets:
+#        CLOUDFLARE_API_TOKEN   = <the token>
+#        CLOUDFLARE_ACCOUNT_ID  = <your Cloudflare account id>
+#   3. The first successful run creates the Pages project "pendel".
+#      Then in Cloudflare Pages → project "pendel" → Custom domains,
+#      add  pendel.kierkels.app  (kierkels.app must be a zone on this CF account).
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'website/**'
+  workflow_dispatch:
+
+# Avoid overlapping deploys; cancel an in-progress one if a newer push arrives.
+concurrency:
+  group: deploy-website
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://pendel.kierkels.app
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy website --project-name=pendel --branch=main
