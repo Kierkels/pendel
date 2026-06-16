@@ -256,6 +256,22 @@
   </div>
 </section>
 
+<!-- DATABRON -->
+<section id="databron" class="section band">
+  <div class="container narrow center">
+    <div class="card-ic big">🗺️</div>
+    <h2 class="section-title" data-i18n="src.h">Open data als bron</h2>
+    <p class="section-intro" data-i18n="src.p">
+      Pendel haalt vertrektijden rechtstreeks uit <strong>transitous</strong> — een open,
+      non-commercieel project dat de landelijke OV-dienstregeling én realtime-data (GTFS)
+      van heel Nederland bundelt, inclusief de RET-metro. Gratis, zonder API-sleutel en
+      zonder commerciële tussenpartij.
+    </p>
+    <a class="btn btn-large" href="https://transitous.org" target="_blank" rel="noopener" data-i18n="src.link">Meer over transitous</a>
+    <p class="cta-note" data-i18n="src.note">Powered by transitous · openbare GTFS(+RT)-data</p>
+  </div>
+</section>
+
 <!-- DOWNLOAD -->
 <section id="download" class="section download">
   <div class="container narrow center">
@@ -417,10 +433,18 @@ const I18N = {
   "price.sub": { nl: "voor altijd", en: "forever" },
   "price.note": { nl: "Vereist macOS 14 of nieuwer", en: "Requires macOS 14 or newer" },
 
+  "src.h": { nl: "Open data als bron", en: "Open data as the source" },
+  "src.p": {
+    nl: "Pendel haalt vertrektijden rechtstreeks uit <strong>transitous</strong> — een open, non-commercieel project dat de landelijke OV-dienstregeling én realtime-data (GTFS) van heel Nederland bundelt, inclusief de RET-metro. Gratis, zonder API-sleutel en zonder commerciële tussenpartij.",
+    en: "Pendel gets departure times straight from <strong>transitous</strong> — an open, non-commercial project that bundles the nationwide timetable and realtime data (GTFS) for the whole of the Netherlands, including the RET metro. Free, no API key and no commercial middleman."
+  },
+  "src.link": { nl: "Meer over transitous", en: "More about transitous" },
+  "src.note": { nl: "Powered by transitous · openbare GTFS(+RT)-data", en: "Powered by transitous · public GTFS(+RT) data" },
+
   "privacy.h": { nl: "Privacy by design", en: "Privacy by design" },
   "privacy.p": {
-    nl: "Je locatie wordt alleen op je eigen Mac gebruikt om het juiste traject te kiezen en je loop-/fietstijd te schatten — ze verlaat je apparaat niet. Geen tracking, geen profielen, geen advertentienetwerken. Vertrektijden komen rechtstreeks van open, landelijke OV-data.",
-    en: "Your location is used only on your own Mac to choose the right route and estimate your walking/cycling time — it never leaves your device. No tracking, no profiles, no ad networks. Departure times come straight from open, nationwide transit data."
+    nl: "Je locatie wordt alleen op je eigen Mac gebruikt om het juiste traject te kiezen en je loop-/fietstijd te schatten — ze verlaat je apparaat niet. Voor actuele tijden vraagt Pendel enkel de halte of het traject op bij transitous; geen account, geen identiteit, geen locatie. Geen tracking, geen profielen, geen advertentienetwerken.",
+    en: "Your location is used only on your own Mac to choose the right route and estimate your walking/cycling time — it never leaves your device. For live times Pendel only requests the stop or route from transitous; no account, no identity, no location. No tracking, no profiles, no ad networks."
   },
 
   "dl.h": { nl: "Klaar om nooit meer te rennen?", en: "Ready to never run again?" },
