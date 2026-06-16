@@ -51,6 +51,13 @@ PLIST
 # Ad-hoc codesign so Gatekeeper/LaunchServices is happy launching it locally.
 codesign --force --deep --sign - "${APP}" >/dev/null 2>&1 || true
 
+# In CI (GitHub Actions sets CI=true) we only want the assembled bundle — the
+# release workflow packages it into a DMG. Skip the local install + launch.
+if [ -n "${CI:-}" ]; then
+  echo "✓ Built ${APP} (CI: skipping install/launch)"
+  exit 0
+fi
+
 # Install into /Applications, replacing any existing copy (quit it first so the
 # running instance doesn't hold onto the old bundle).
 echo "▸ Installing to /Applications…"
