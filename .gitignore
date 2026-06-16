@@ -1,0 +1,28 @@
+# ── macOS ──────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+Icon?
+
+# ── Claude Code (machine-local config) ─────────────────
+.claude/settings.local.json
+
+# ── Swift / SwiftPM (app/) ─────────────────────────────
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/xcuserdata/
+
+# Generated app bundle + icon intermediate (AppIcon.icns IS committed)
+app/Pendel.app/
+app/Pendel.iconset/
+
+# ── Python (app/ prototype) ────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ── Editors / misc ─────────────────────────────────────
+*.swp
+*~

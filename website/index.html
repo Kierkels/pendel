@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendel — mis nooit meer je rit</title>
+<meta name="description" content="Pendel toont je volgende metro, tram, bus of trein in de macOS-menubalk. Met slimme reisplanning, overstappen en een 'nu vertrekken'-melding op basis van je loop- of fietstijd. Gratis en advertentievrij.">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <img src="assets/icon.png" alt="Pendel-logo" width="34" height="34">
+      <span>Pendel</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features" data-i18n="nav.features">Functies</a>
+      <a href="#instellingen" data-i18n="nav.settings">Instellingen</a>
+      <a href="#gratis" data-i18n="nav.free">Gratis</a>
+      <div class="lang-switch" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang-btn="nl">NL</button>
+        <button type="button" data-lang-btn="en">EN</button>
+      </div>
+      <a class="btn btn-small" href="#download" data-i18n="nav.download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">macOS-menubalk · openbaar vervoer</span>
+      <h1 data-i18n="hero.h1">Mis nooit meer je rit.</h1>
+      <p class="lead" data-i18n="hero.lead">
+        Pendel zet je volgende <strong>metro, tram, bus of trein</strong> in de menubalk —
+        met een aftelklok die precies laat zien wanneer je moet vertrekken. Onderweg naar
+        je werk of naar huis, altijd één blik verwijderd.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-large" href="#download" data-i18n="cta.download">Download voor macOS</a>
+        <span class="cta-note" data-i18n="hero.ctaNote">Gratis · advertentievrij · geen account</span>
+      </div>
+      <ul class="badges">
+        <li data-i18n="hero.badge1">🆓 Volledig gratis</li>
+        <li data-i18n="hero.badge2">🚫 Geen advertenties</li>
+        <li data-i18n="hero.badge3">🔒 Privacyvriendelijk</li>
+      </ul>
+    </div>
+
+    <!-- App screenshot -->
+    <div class="hero-mock">
+      <img class="hero-shot" src="assets/hero-shot.png" width="758" height="654"
+        data-i18n-alt="hero.shotAlt"
+        alt="Pendel in de macOS-menubalk: een gele aftelpil ‘2 min’ met daaronder het vertrekoverzicht van metro E van Nootdorp naar Rotterdam Centraal.">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <div class="container">
+    <h2 class="section-title" data-i18n="feat.title">Alles wat je nodig hebt om op tijd te zijn</h2>
+    <p class="section-intro" data-i18n="feat.intro">
+      Pendel is gebouwd voor de dagelijkse pendel: stel je trajecten één keer in,
+      en de app doet de rest — slim, stil en uit de weg.
+    </p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-ic">🧭</div>
+        <h3 data-i18n="f1.h">Reisplanning met overstap</h3>
+        <p data-i18n="f1.p">Van A naar B, ook als er een overstap nodig is. Pendel berekent automatisch de
+        haalbare route — bijvoorbeeld metro → trein — en toont de vertrektijden van de
+        rit die je echt moet halen.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🎯</div>
+        <h3 data-i18n="f2.h">Alleen relevante tijden</h3>
+        <p data-i18n="f2.p">Geen eindeloze lijst. Je ziet uitsluitend de vertrekken die je aansluiting halen,
+        netjes ontdubbeld en op volgorde — met reistijd en aankomsttijd in één oogopslag.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🗺️</div>
+        <h3 data-i18n="f3.h">Meerdere trajecten, automatisch gekozen</h3>
+        <p data-i18n="f3.p">Heen 's ochtends, terug 's middags? Stel meerdere trajecten in met voorwaarden
+        per <strong>dag</strong> en <strong>locatie</strong>. Pendel kiest automatisch het juiste,
+        of wissel handmatig in één klik.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🏃</div>
+        <h3 data-i18n="f4.h">“Nu vertrekken”-melding</h3>
+        <p data-i18n="f4.p">De menubalk kleurt op zodra het tijd is om te gaan. Kies een vast aantal minuten,
+        of laat Pendel je <strong>loop- of fietstijd</strong> naar de halte meerekenen — die telt
+        live mee terwijl je onderweg bent.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">📡</div>
+        <h3 data-i18n="f5.h">Realtime &amp; storingen</h3>
+        <p data-i18n="f5.p">Live vertrektijden met vertraging-indicatie waar beschikbaar, plus automatische
+        meldingen bij storingen en omleidingen op je lijn.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🕒</div>
+        <h3 data-i18n="f6.h">Zichtbaar op jouw momenten</h3>
+        <p data-i18n="f6.p">Alleen tijdens je spits zien? Stel een tijdvenster en dagen in. Daarbuiten blijft
+        het rustig: enkel het icoon, zonder afteltijd.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🎨</div>
+        <h3 data-i18n="f7.h">Jouw weergave</h3>
+        <p data-i18n="f7.p">Bepaal hoeveel vertrekken je ziet en kies je eigen accentkleuren voor de actieve
+        rit en de naderend-vertrek-markering.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🇳🇱</div>
+        <h3 data-i18n="f8.h">Heel Nederland</h3>
+        <p data-i18n="f8.p">Metro, tram, bus én trein door het hele land — inclusief de RET-metro. Zoek elke
+        halte en stel 'm in als vertrek- of bestemmingspunt.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🪶</div>
+        <h3 data-i18n="f9.h">Licht &amp; onzichtbaar</h3>
+        <p data-i18n="f9.p">Een echte menubalk-app: geen Dock-icoon, geen vensters die in de weg zitten.
+        Start automatisch bij inloggen en vergeet dat-ie er is.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🌍</div>
+        <h3 data-i18n="f10.h">Nederlands &amp; Engels</h3>
+        <p data-i18n="f10.p">Pendel volgt automatisch de taal van je Mac — Nederlands of Engels — en je kunt
+        de taal desgewenst handmatig forceren in de instellingen.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-ic">🌗</div>
+        <h3 data-i18n="f11.h">Licht &amp; donker</h3>
+        <p data-i18n="f11.p">Volgt de macOS-weergave automatisch, of kies zelf vast licht of donker. Altijd
+        scherp en goed leesbaar in de menubalk.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS SHOWCASE -->
+<section id="instellingen" class="section settings">
+  <div class="container">
+    <h2 class="section-title" data-i18n="set.title">Tot in de puntjes naar jouw hand gezet</h2>
+    <p class="section-intro" data-i18n="set.intro">
+      Eén overzichtelijk instellingenvenster met vier tabbladen. Stel je trajecten in,
+      bepaal de weergave, kies wanneer Pendel zichtbaar is en regel taal en uiterlijk.
+    </p>
+
+    <div class="shots">
+
+      <!-- Trajecten -->
+      <div class="shot">
+        <img class="shot-img" data-shot="routes" src="assets/shots/routes-nl.png" width="700" height="552"
+          loading="lazy" data-i18n-alt="shot1.alt"
+          alt="Instellingen — tabblad Trajecten met meerdere trajecten en voorwaarden.">
+        <div class="shot-caption">
+          <h3 data-i18n="shot1.h">Trajecten met voorrang</h3>
+          <p data-i18n="shot1.p">Meerdere routes met voorwaarden per dag en locatie. Pendel kiest automatisch
+          de juiste; het vervoer-icoon staat erbij.</p>
+        </div>
+      </div>
+
+      <!-- Weergave -->
+      <div class="shot">
+        <img class="shot-img" data-shot="display" src="assets/shots/display-nl.png" width="700" height="552"
+          loading="lazy" data-i18n-alt="shot2.alt"
+          alt="Instellingen — tabblad Weergave.">
+        <div class="shot-caption">
+          <h3 data-i18n="shot2.h">“Nu vertrekken”-markering</h3>
+          <p data-i18n="shot2.p">Vast aantal minuten of automatisch op basis van je loop-/fietstijd, met je eigen
+          accentkleur.</p>
+        </div>
+      </div>
+
+      <!-- Zichtbaarheid -->
+      <div class="shot">
+        <img class="shot-img" data-shot="active" src="assets/shots/active-nl.png" width="700" height="552"
+          loading="lazy" data-i18n-alt="shot3.alt"
+          alt="Instellingen — tabblad Zichtbaarheid met tijdvenster en dagen.">
+        <div class="shot-caption">
+          <h3 data-i18n="shot3.h">Zichtbaar op jouw momenten</h3>
+          <p data-i18n="shot3.p">Toon de afteltijd alleen tijdens je spits en op de dagen die jij kiest. Daarbuiten
+          enkel het icoon.</p>
+        </div>
+      </div>
+
+      <!-- Algemeen -->
+      <div class="shot">
+        <img class="shot-img" data-shot="general" src="assets/shots/general-nl.png" width="700" height="552"
+          loading="lazy" data-i18n-alt="shot4.alt"
+          alt="Instellingen — tabblad Algemeen met taal- en weergave-opties.">
+        <div class="shot-caption">
+          <h3 data-i18n="shot4.h">Taal &amp; weergave</h3>
+          <p data-i18n="shot4.p">Nederlands of Engels, licht of donker — volg het systeem of forceer je eigen keuze.
+          Plus automatisch starten bij inloggen.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GRATIS / AD-FREE -->
+<section id="gratis" class="section band">
+  <div class="container band-inner">
+    <div class="band-copy">
+      <h2 data-i18n="free.h">Gratis. En dat blijft zo.</h2>
+      <p data-i18n="free.p">
+        Pendel is <strong>volledig gratis</strong> en <strong>advertentievrij</strong>. Geen
+        abonnement, geen "pro"-versie achter een betaalmuur, geen pop-ups die je metro
+        verbergen. Gewoon een fijn hulpmiddel dat doet wat het belooft.
+      </p>
+      <ul class="checklist">
+        <li data-i18n="free.li1">Geen advertenties of trackers</li>
+        <li data-i18n="free.li2">Geen account of inlog</li>
+        <li data-i18n="free.li3">Geen in-app aankopen</li>
+        <li data-i18n="free.li4">Geen verzamelde reisgegevens</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <span class="price">€0</span>
+      <span class="price-sub" data-i18n="price.sub">voor altijd</span>
+      <a class="btn btn-large" href="#download" data-i18n="cta.download">Download voor macOS</a>
+      <span class="price-note" data-i18n="price.note">Vereist macOS 14 of nieuwer</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section id="privacy" class="section">
+  <div class="container narrow center">
+    <div class="card-ic big">🔒</div>
+    <h2 class="section-title" data-i18n="privacy.h">Privacy by design</h2>
+    <p class="section-intro" data-i18n="privacy.p">
+      Je locatie wordt alleen op je eigen Mac gebruikt om het juiste traject te kiezen en je
+      loop-/fietstijd te schatten — ze verlaat je apparaat niet. Geen tracking, geen profielen,
+      geen advertentienetwerken. Vertrektijden komen rechtstreeks van open, landelijke
+      OV-data.
+    </p>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download" class="section download">
+  <div class="container narrow center">
+    <img src="assets/icon.png" alt="Pendel" width="96" height="96" class="dl-icon">
+    <h2 data-i18n="dl.h">Klaar om nooit meer te rennen?</h2>
+    <p class="section-intro" data-i18n="dl.intro">Download Pendel en zet je eerste traject in een minuut op.</p>
+    <a class="btn btn-large" href="#" data-i18n="cta.download">Download voor macOS</a>
+    <p class="cta-note" data-i18n="dl.note">Gratis · advertentievrij · macOS 14+</p>
+    <p class="coffee-line" data-i18n="dl.coffee">Pendel bevalt? Trakteer me op een koffie:</p>
+    <a class="coffee-btn" href="https://www.buymeacoffee.com/kierkels" target="_blank" rel="noopener">
+      <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="50">
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="brand">
+      <img src="assets/icon-256.png" alt="" width="24" height="24">
+      <span>Pendel</span>
+    </div>
+    <span class="copyright">© 2026 Roland Kierkels</span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  "nav.features": { nl: "Functies", en: "Features" },
+  "nav.settings": { nl: "Instellingen", en: "Settings" },
+  "nav.free": { nl: "Gratis", en: "Free" },
+  "nav.download": { nl: "Download", en: "Download" },
+  "cta.download": { nl: "Download voor macOS", en: "Download for macOS" },
+
+  "hero.eyebrow": { nl: "macOS-menubalk · openbaar vervoer", en: "macOS menu bar · public transport" },
+  "hero.h1": { nl: "Mis nooit meer je rit.", en: "Never miss your ride again." },
+  "hero.lead": {
+    nl: "Pendel zet je volgende <strong>metro, tram, bus of trein</strong> in de menubalk — met een aftelklok die precies laat zien wanneer je moet vertrekken. Onderweg naar je werk of naar huis, altijd één blik verwijderd.",
+    en: "Pendel puts your next <strong>metro, tram, bus or train</strong> in the menu bar — with a countdown that shows exactly when to leave. On your way to work or home, always one glance away."
+  },
+  "hero.ctaNote": { nl: "Gratis · advertentievrij · geen account", en: "Free · ad-free · no account" },
+  "hero.badge1": { nl: "🆓 Volledig gratis", en: "🆓 Completely free" },
+  "hero.badge2": { nl: "🚫 Geen advertenties", en: "🚫 No ads" },
+  "hero.badge3": { nl: "🔒 Privacyvriendelijk", en: "🔒 Privacy-friendly" },
+  "hero.shotAlt": {
+    nl: "Pendel in de macOS-menubalk: een gele aftelpil ‘2 min’ met daaronder het vertrekoverzicht van metro E van Nootdorp naar Rotterdam Centraal.",
+    en: "Pendel in the macOS menu bar: a yellow ‘2 min’ countdown pill with the departure overview of metro E from Nootdorp to Rotterdam Centraal below it."
+  },
+
+  "feat.title": { nl: "Alles wat je nodig hebt om op tijd te zijn", en: "Everything you need to be on time" },
+  "feat.intro": {
+    nl: "Pendel is gebouwd voor de dagelijkse pendel: stel je trajecten één keer in, en de app doet de rest — slim, stil en uit de weg.",
+    en: "Pendel is built for the daily commute: set up your routes once and the app does the rest — smart, quiet and out of the way."
+  },
+
+  "f1.h": { nl: "Reisplanning met overstap", en: "Journey planning with transfers" },
+  "f1.p": {
+    nl: "Van A naar B, ook als er een overstap nodig is. Pendel berekent automatisch de haalbare route — bijvoorbeeld metro → trein — en toont de vertrektijden van de rit die je echt moet halen.",
+    en: "From A to B, even when a transfer is needed. Pendel automatically works out the feasible route — for example metro → train — and shows the departure times of the ride you actually need to catch."
+  },
+  "f2.h": { nl: "Alleen relevante tijden", en: "Only relevant times" },
+  "f2.p": {
+    nl: "Geen eindeloze lijst. Je ziet uitsluitend de vertrekken die je aansluiting halen, netjes ontdubbeld en op volgorde — met reistijd en aankomsttijd in één oogopslag.",
+    en: "No endless list. You only see the departures that make your connection, neatly de-duplicated and in order — with travel time and arrival time at a glance."
+  },
+  "f3.h": { nl: "Meerdere trajecten, automatisch gekozen", en: "Multiple routes, chosen automatically" },
+  "f3.p": {
+    nl: "Heen 's ochtends, terug 's middags? Stel meerdere trajecten in met voorwaarden per <strong>dag</strong> en <strong>locatie</strong>. Pendel kiest automatisch het juiste, of wissel handmatig in één klik.",
+    en: "Out in the morning, back in the afternoon? Set up multiple routes with conditions per <strong>day</strong> and <strong>location</strong>. Pendel picks the right one automatically, or switch manually in one click."
+  },
+  "f4.h": { nl: "“Nu vertrekken”-melding", en: "“Leave now” alert" },
+  "f4.p": {
+    nl: "De menubalk kleurt op zodra het tijd is om te gaan. Kies een vast aantal minuten, of laat Pendel je <strong>loop- of fietstijd</strong> naar de halte meerekenen — die telt live mee terwijl je onderweg bent.",
+    en: "The menu bar lights up the moment it's time to go. Choose a fixed number of minutes, or let Pendel factor in your <strong>walking or cycling time</strong> to the stop — counted live as you travel."
+  },
+  "f5.h": { nl: "Realtime &amp; storingen", en: "Realtime &amp; disruptions" },
+  "f5.p": {
+    nl: "Live vertrektijden met vertraging-indicatie waar beschikbaar, plus automatische meldingen bij storingen en omleidingen op je lijn.",
+    en: "Live departure times with delay indication where available, plus automatic alerts for disruptions and diversions on your line."
+  },
+  "f6.h": { nl: "Zichtbaar op jouw momenten", en: "Visible on your terms" },
+  "f6.p": {
+    nl: "Alleen tijdens je spits zien? Stel een tijdvenster en dagen in. Daarbuiten blijft het rustig: enkel het icoon, zonder afteltijd.",
+    en: "Only want it during rush hour? Set a time window and days. Outside of that it stays quiet: just the icon, no countdown."
+  },
+  "f7.h": { nl: "Jouw weergave", en: "Your display" },
+  "f7.p": {
+    nl: "Bepaal hoeveel vertrekken je ziet en kies je eigen accentkleuren voor de actieve rit en de naderend-vertrek-markering.",
+    en: "Decide how many departures you see and pick your own accent colours for the active ride and the imminent-departure highlight."
+  },
+  "f8.h": { nl: "Heel Nederland", en: "All of the Netherlands" },
+  "f8.p": {
+    nl: "Metro, tram, bus én trein door het hele land — inclusief de RET-metro. Zoek elke halte en stel 'm in als vertrek- of bestemmingspunt.",
+    en: "Metro, tram, bus and train across the whole country — including the RET metro. Search any stop and set it as your origin or destination."
+  },
+  "f9.h": { nl: "Licht &amp; onzichtbaar", en: "Light &amp; invisible" },
+  "f9.p": {
+    nl: "Een echte menubalk-app: geen Dock-icoon, geen vensters die in de weg zitten. Start automatisch bij inloggen en vergeet dat-ie er is.",
+    en: "A true menu bar app: no Dock icon, no windows in your way. Starts automatically at login and you forget it's there."
+  },
+  "f10.h": { nl: "Nederlands &amp; Engels", en: "Dutch &amp; English" },
+  "f10.p": {
+    nl: "Pendel volgt automatisch de taal van je Mac — Nederlands of Engels — en je kunt de taal desgewenst handmatig forceren in de instellingen.",
+    en: "Pendel automatically follows your Mac's language — Dutch or English — and you can force the language manually in settings if you like."
+  },
+  "f11.h": { nl: "Licht &amp; donker", en: "Light &amp; dark" },
+  "f11.p": {
+    nl: "Volgt de macOS-weergave automatisch, of kies zelf vast licht of donker. Altijd scherp en goed leesbaar in de menubalk.",
+    en: "Follows the macOS appearance automatically, or pick light or dark yourself. Always crisp and readable in the menu bar."
+  },
+
+  "set.title": { nl: "Tot in de puntjes naar jouw hand gezet", en: "Tailored down to the last detail" },
+  "set.intro": {
+    nl: "Eén overzichtelijk instellingenvenster met vier tabbladen. Stel je trajecten in, bepaal de weergave, kies wanneer Pendel zichtbaar is en regel taal en uiterlijk.",
+    en: "One clear settings window with four tabs. Set up your routes, define the display, choose when Pendel is visible, and manage language and appearance."
+  },
+  "shot1.h": { nl: "Trajecten met voorrang", en: "Routes with priority" },
+  "shot1.p": {
+    nl: "Meerdere routes met voorwaarden per dag en locatie. Pendel kiest automatisch de juiste; het vervoer-icoon staat erbij.",
+    en: "Multiple routes with conditions per day and location. Pendel picks the right one automatically; the transport icon is shown alongside."
+  },
+  "shot1.alt": {
+    nl: "Instellingen — tabblad Trajecten met meerdere trajecten en voorwaarden.",
+    en: "Settings — Routes tab with multiple routes and conditions."
+  },
+  "shot2.h": { nl: "“Nu vertrekken”-markering", en: "“Leave now” highlight" },
+  "shot2.p": {
+    nl: "Vast aantal minuten of automatisch op basis van je loop-/fietstijd, met je eigen accentkleur.",
+    en: "A fixed number of minutes or automatic based on your walking/cycling time, with your own accent colour."
+  },
+  "shot2.alt": { nl: "Instellingen — tabblad Weergave.", en: "Settings — Display tab." },
+  "shot3.h": { nl: "Zichtbaar op jouw momenten", en: "Visible on your terms" },
+  "shot3.p": {
+    nl: "Toon de afteltijd alleen tijdens je spits en op de dagen die jij kiest. Daarbuiten enkel het icoon.",
+    en: "Show the countdown only during your rush hour and on the days you choose. Outside that, just the icon."
+  },
+  "shot3.alt": {
+    nl: "Instellingen — tabblad Zichtbaarheid met tijdvenster en dagen.",
+    en: "Settings — Visibility tab with time window and days."
+  },
+  "shot4.h": { nl: "Taal &amp; weergave", en: "Language &amp; appearance" },
+  "shot4.p": {
+    nl: "Nederlands of Engels, licht of donker — volg het systeem of forceer je eigen keuze. Plus automatisch starten bij inloggen.",
+    en: "Dutch or English, light or dark — follow the system or force your own choice. Plus automatic start at login."
+  },
+  "shot4.alt": {
+    nl: "Instellingen — tabblad Algemeen met taal- en weergave-opties.",
+    en: "Settings — General tab with language and appearance options."
+  },
+
+  "free.h": { nl: "Gratis. En dat blijft zo.", en: "Free. And it stays that way." },
+  "free.p": {
+    nl: "Pendel is <strong>volledig gratis</strong> en <strong>advertentievrij</strong>. Geen abonnement, geen \"pro\"-versie achter een betaalmuur, geen pop-ups die je metro verbergen. Gewoon een fijn hulpmiddel dat doet wat het belooft.",
+    en: "Pendel is <strong>completely free</strong> and <strong>ad-free</strong>. No subscription, no \"pro\" version behind a paywall, no pop-ups hiding your metro. Just a pleasant tool that does what it promises."
+  },
+  "free.li1": { nl: "Geen advertenties of trackers", en: "No ads or trackers" },
+  "free.li2": { nl: "Geen account of inlog", en: "No account or login" },
+  "free.li3": { nl: "Geen in-app aankopen", en: "No in-app purchases" },
+  "free.li4": { nl: "Geen verzamelde reisgegevens", en: "No collected travel data" },
+  "price.sub": { nl: "voor altijd", en: "forever" },
+  "price.note": { nl: "Vereist macOS 14 of nieuwer", en: "Requires macOS 14 or newer" },
+
+  "privacy.h": { nl: "Privacy by design", en: "Privacy by design" },
+  "privacy.p": {
+    nl: "Je locatie wordt alleen op je eigen Mac gebruikt om het juiste traject te kiezen en je loop-/fietstijd te schatten — ze verlaat je apparaat niet. Geen tracking, geen profielen, geen advertentienetwerken. Vertrektijden komen rechtstreeks van open, landelijke OV-data.",
+    en: "Your location is used only on your own Mac to choose the right route and estimate your walking/cycling time — it never leaves your device. No tracking, no profiles, no ad networks. Departure times come straight from open, nationwide transit data."
+  },
+
+  "dl.h": { nl: "Klaar om nooit meer te rennen?", en: "Ready to never run again?" },
+  "dl.intro": {
+    nl: "Download Pendel en zet je eerste traject in een minuut op.",
+    en: "Download Pendel and set up your first route in a minute."
+  },
+  "dl.note": { nl: "Gratis · advertentievrij · macOS 14+", en: "Free · ad-free · macOS 14+" },
+  "dl.coffee": { nl: "Pendel bevalt? Trakteer me op een koffie:", en: "Enjoying Pendel? Buy me a coffee:" },
+
+  "doc.title": { nl: "Pendel — mis nooit meer je rit", en: "Pendel — never miss your ride" },
+  "doc.desc": {
+    nl: "Pendel toont je volgende metro, tram, bus of trein in de macOS-menubalk. Met slimme reisplanning, overstappen en een 'nu vertrekken'-melding op basis van je loop- of fietstijd. Gratis en advertentievrij.",
+    en: "Pendel shows your next metro, tram, bus or train in the macOS menu bar. With smart journey planning, transfers and a 'leave now' alert based on your walking or cycling time. Free and ad-free."
+  }
+};
+
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var t = I18N[el.getAttribute("data-i18n")];
+    if (t && t[lang] != null) el.innerHTML = t[lang];
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+    var t = I18N[el.getAttribute("data-i18n-alt")];
+    if (t && t[lang] != null) el.setAttribute("alt", t[lang]);
+  });
+  document.querySelectorAll("[data-shot]").forEach(function (img) {
+    img.src = "assets/shots/" + img.getAttribute("data-shot") + "-" + lang + ".png";
+  });
+  if (I18N["doc.title"]) document.title = I18N["doc.title"][lang];
+  var desc = document.querySelector('meta[name="description"]');
+  if (desc && I18N["doc.desc"]) desc.setAttribute("content", I18N["doc.desc"][lang]);
+  document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-lang-btn") === lang);
+    b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
+  });
+  try { localStorage.setItem("pendel-lang", lang); } catch (e) {}
+}
+
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("pendel-lang"); } catch (e) {}
+  var lang = saved || ((navigator.language || "nl").toLowerCase().indexOf("en") === 0 ? "en" : "nl");
+  document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang-btn")); });
+  });
+  applyLang(lang);
+})();
+</script>
+
+</body>
+</html>
