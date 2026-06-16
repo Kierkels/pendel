@@ -240,10 +240,18 @@ struct SettingsView: View {
 
             if store.highlightMode == "manual" {
                 Stepper(value: $store.highlightThreshold, in: 1...30) {
-                    Text(L("Vanaf \(store.highlightThreshold) min of minder", "From \(store.highlightThreshold) min or less", lang))
+                    Text(L("Waarschuwen bij \(store.highlightThreshold) min", "Warn at \(store.highlightThreshold) min", lang))
                 }
                 .disabled(!store.highlightEnabled)
+                Text(L("De menubalk waarschuwt alleen tijdens deze minuut; zodra de teller eronder zakt, weer de standaard actieve achtergrond.",
+                       "The menu bar warns only during this minute; once the countdown drops below it, the standard active background returns.", lang))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             } else {
+                Stepper(value: $store.highlightOffset, in: 0...30) {
+                    Text(L("Marge: +\(store.highlightOffset) min", "Margin: +\(store.highlightOffset) min", lang))
+                }
+                .disabled(!store.highlightEnabled)
                 Text(store.autoThresholdDescription)
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

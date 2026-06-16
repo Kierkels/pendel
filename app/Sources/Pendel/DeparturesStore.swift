@@ -61,6 +61,9 @@ final class DeparturesStore: ObservableObject {
 
     @Published var highlightEnabled: Bool { didSet { defaults.set(highlightEnabled, forKey: "highlightEnabled") } }
     @Published var highlightThreshold: Int { didSet { defaults.set(highlightThreshold, forKey: "highlightThreshold") } }
+    /// Extra minutes added on top of the estimated walk/cycle time before the
+    /// warning fires (walk/bike modes only). E.g. walk 3 min + margin 5 → warns at 8.
+    @Published var highlightOffset: Int { didSet { defaults.set(highlightOffset, forKey: "highlightOffset") } }
     /// How the highlight threshold is determined: "manual" (fixed minutes) or
     /// "walk"/"bike" (estimated travel time from your location to the origin stop).
     @Published var highlightMode: String {
@@ -164,6 +167,7 @@ final class DeparturesStore: ObservableObject {
         activeDays = Set((defaults.array(forKey: "activeDays") as? [Int]) ?? [1, 2, 3, 4, 5, 6, 7])
         highlightEnabled = defaults.bool(forKey: "highlightEnabled")
         highlightThreshold = defaults.integer(forKey: "highlightThreshold")
+        highlightOffset = defaults.integer(forKey: "highlightOffset")   // default 0
         highlightMode = defaults.string(forKey: "highlightMode") ?? "manual"
         highlightRed = defaults.double(forKey: "hlRed")
         highlightGreen = defaults.double(forKey: "hlGreen")
@@ -332,14 +336,18 @@ final class DeparturesStore: ObservableObject {
 
     var highlightActive: Bool {
         guard highlightEnabled, let minutes = menuBarMinutes else { return false }
-        return minutes <= effectiveHighlightThreshold
+        // Warn only *during* the threshold minute — once the countdown ticks
+        // below it, fall back to the standard active background.
+        return minutes == effectiveHighlightThreshold
     }
 
-    /// The threshold the highlight actually fires at: a fixed value (manual) or the
-    /// estimated travel time to the origin stop (walk/bike). Falls back to the
-    /// manual value when an automatic estimate isn't available (no fix yet).
+    /// The minute the warning fires at: a fixed value (manual) or the estimated
+    /// travel time to the origin stop plus the chosen margin (walk/bike). Falls
+    /// back to the manual value when an automatic estimate isn't available yet.
     var effectiveHighlightThreshold: Int {
-        autoThresholdMinutes ?? highlightThreshold
+        if highlightMode == "manual" { return highlightThreshold }
+        if let auto = autoThresholdMinutes { return auto + highlightOffset }
+        return highlightThreshold
     }
 
     /// Estimated minutes to reach the active route's origin stop from the current
@@ -369,8 +377,9 @@ final class DeparturesStore: ObservableObject {
                      "Location access needed to compute the \(kind).", lang)
         default:
             if let m = autoThresholdMinutes {
-                return L("Licht ~\(m) min van tevoren op — geschatte \(kind) naar de vertrekhalte, past zich aan je locatie aan.",
-                         "Lights up ~\(m) min ahead — estimated \(kind) to the departure stop, adapts to your location.", lang)
+                let total = m + highlightOffset
+                return L("Waarschuwt bij ~\(total) min: geschatte \(kind) van \(m) min + \(highlightOffset) min marge. Past zich aan je locatie aan.",
+                         "Warns at ~\(total) min: estimated \(kind) of \(m) min + \(highlightOffset) min margin. Adapts to your location.", lang)
             }
             return L("Wachten op locatie (of de vertrekhalte heeft geen coördinaten).",
                      "Waiting for location (or the departure stop has no coordinates).", lang)
