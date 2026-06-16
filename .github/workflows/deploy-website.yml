@@ -43,3 +43,20 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy website --project-name=pendel --branch=main
+
+      # Attach the custom domain to the Pages project (idempotent: re-adding an
+      # existing domain is treated as success). kierkels.app must be a zone on
+      # this Cloudflare account so Pages can manage the DNS record automatically.
+      - name: Ensure custom domain pendel.kierkels.app
+        run: |
+          resp=$(curl -sS -o /tmp/cf.json -w '%{http_code}' -X POST \
+            "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/pages/projects/pendel/domains" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"name":"pendel.kierkels.app"}')
+          echo "HTTP $resp"; cat /tmp/cf.json; echo
+          if [ "$resp" = "200" ] || grep -qiE 'already|exist|duplicate' /tmp/cf.json; then
+            echo "✓ custom domain attached"
+          else
+            echo "::warning::Custom domain not attached (HTTP $resp). Check that the API token can edit Pages and that kierkels.app is a zone on this account."
+          fi
