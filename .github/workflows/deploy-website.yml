@@ -37,6 +37,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Create the Pages project on first run (idempotent: ignored if it exists).
+      - name: Ensure Pages project exists
+        run: |
+          code=$(curl -sS -o /tmp/proj.json -w '%{http_code}' -X POST \
+            "https://api.cloudflare.com/client/v4/accounts/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/pages/projects" \
+            -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            --data '{"name":"pendel","production_branch":"main"}')
+          echo "HTTP $code"; cat /tmp/proj.json; echo
+          if [ "$code" = "200" ] || grep -qiE 'already|exist|duplicate' /tmp/proj.json; then
+            echo "✓ project ready"
+          else
+            echo "::error::Could not create Pages project (HTTP $code)"; exit 1
+          fi
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
