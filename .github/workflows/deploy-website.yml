@@ -75,29 +75,3 @@ jobs:
           else
             echo "::warning::Custom domain not attached (HTTP $resp). Check that the API token can edit Pages and that kierkels.app is a zone on this account."
           fi
-
-      # Adding the domain via API does NOT create the DNS record (the dashboard
-      # wizard does). Create/ensure the proxied CNAME so the domain resolves.
-      # Requires the token to also have Zone:Read + DNS:Edit on kierkels.app.
-      - name: Ensure DNS record for pendel.kierkels.app
-        run: |
-          AUTH="Authorization: Bearer ${{ secrets.CLOUDFLARE_API_TOKEN }}"
-          base=https://api.cloudflare.com/client/v4
-          zid=$(curl -sS -H "$AUTH" "$base/zones?name=kierkels.app" | jq -r '.result[0].id // empty')
-          if [ -z "$zid" ]; then
-            echo "::warning::Zone kierkels.app not visible to this token (need Zone:Read). Add a proxied CNAME pendel → pendel-5ch.pages.dev manually."
-            exit 0
-          fi
-          rid=$(curl -sS -H "$AUTH" "$base/zones/$zid/dns_records?type=CNAME&name=pendel.kierkels.app" | jq -r '.result[0].id // empty')
-          payload='{"type":"CNAME","name":"pendel","content":"pendel-5ch.pages.dev","proxied":true}'
-          if [ -n "$rid" ]; then
-            code=$(curl -sS -o /tmp/dns.json -w '%{http_code}' -X PUT -H "$AUTH" -H "Content-Type: application/json" "$base/zones/$zid/dns_records/$rid" --data "$payload")
-          else
-            code=$(curl -sS -o /tmp/dns.json -w '%{http_code}' -X POST -H "$AUTH" -H "Content-Type: application/json" "$base/zones/$zid/dns_records" --data "$payload")
-          fi
-          cat /tmp/dns.json; echo
-          if [ "$code" = "200" ]; then
-            echo "✓ DNS CNAME ensured (pendel → pendel-5ch.pages.dev, proxied)"
-          else
-            echo "::warning::Could not set DNS record (HTTP $code). The token likely lacks Zone:DNS:Edit — add it, or create the proxied CNAME manually."
-          fi
